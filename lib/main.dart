@@ -1,120 +1,99 @@
-// Lab L2 · result cards that fit portrait and landscape.
+// Lab L3 · registration form.
 //
-// Target widget tree (Steps 3–5):
-//   GradePage > Scaffold
-//     AppBar > Text('Lab L2 · <your student ID>')
-//     Padding(16) > Column
-//       Text('Average: …'), SizedBox(height: 16),
-//       Expanded > LayoutBuilder > (width > 600 ? Row : Column) of ResultCard
+// Event flow (Steps 3–5):
+//   onPressed → _register() → validate() → every validator
+//     invalid: red messages under the fields
+//     valid:   setState(_count++), SnackBar 'Registered: <name> (<id>)', clear
 import 'package:flutter/material.dart';
 
-import 'grade.dart';
+import 'validators.dart';
 
-void main() => runApp(const GradeApp());
+void main() => runApp(const RegisterApp());
 
-class GradeApp extends StatelessWidget {
-  const GradeApp({super.key});
+class RegisterApp extends StatelessWidget {
+  const RegisterApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(title: 'Lab L2', home: GradePage());
+    return const MaterialApp(title: 'Lab L3', home: RegisterPage());
   }
 }
 
-/// Made-up data (given). The long name checks that text wraps.
-const students = <Student>[
-  Student(name: 'Nok Srisuk', score: 85),
-  Student(name: 'Somchai Jaidee', nickname: 'Chai', score: 79.5),
-  Student(name: 'Supitcha Wongsawat-Rattanaporn Na Ayutthaya', score: 49.5),
-];
+class RegisterPage extends StatefulWidget {
+  const RegisterPage({super.key});
 
-class GradePage extends StatelessWidget {
-  const GradePage({super.key, this.items = students});
+  @override
+  State<RegisterPage> createState() => _RegisterPageState();
+}
 
-  final List<Student> items;
+class _RegisterPageState extends State<RegisterPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _id = TextEditingController();
+  final _email = TextEditingController();
+  final _year = TextEditingController();
+  int _count = 0;
 
-  static const double breakpoint = 600;
+  @override
+  void dispose() {
+    for (final c in [_name, _id, _email, _year]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _register() {
+    if (!_formKey.currentState!.validate()) return;
+    final name = _name.text.trim();
+    final id = _id.text.trim();
+    setState(() => _count++);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Registered: $name ($id)')),
+    );
+    for (final c in [_name, _id, _email, _year]) {
+      c.clear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final avg = average(items);
-return Scaffold(
-appBar: AppBar(title: const Text('Lab L2 · 67115980')),
-body: Padding(
-padding: const EdgeInsets.all(16),
-child: Column(
-crossAxisAlignment: CrossAxisAlignment.start,
-children: [
-Text('Average: ${avg.toStringAsFixed(1)}'
-' · ${gradeFor(avg)}'),
-const SizedBox(height: 16),
-Expanded(
-  child: LayoutBuilder(
-    builder: (context, box) {
-      final cards = [
-        for (final s in items) ResultCard(student: s),
-      ];
-
-      if (box.maxWidth > breakpoint) {
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lab L3 · 67115980')),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
           children: [
-            for (final card in cards) Expanded(child: card),
+            TextFormField(
+              controller: _name,
+              decoration: const InputDecoration(labelText: 'Name'),
+              validator: validateName,
+            ),
+            TextFormField(
+              controller: _id,
+              decoration: const InputDecoration(labelText: 'Student ID'),
+              validator: validateStudentId,
+            ),
+            TextFormField(
+              controller: _email,
+              decoration: const InputDecoration(labelText: 'Email'),
+              validator: validateEmail,
+            ),
+            TextFormField(
+              controller: _year,
+              decoration: const InputDecoration(labelText: 'Year'),
+              validator: validateYear,
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _register,
+              child: const Text('Register'),
+            ),
+            const SizedBox(height: 16),
+            Text('Registered: $_count'),
           ],
-        );
-      }
-
-      return Column(children: cards);
-    },
-  ),
-),
-],
-),
-),
-);
-    // TODO(Step 5): Wrap the cards in Expanded > LayoutBuilder:
-    //   box.maxWidth > breakpoint → Row of Expanded(child: card),
-    //   otherwise Column of cards. Then delete the `skip:` in
-    //   test/grade_page_test.dart.
-    
-  }
-}
-
-/// One result card.
-class ResultCard extends StatelessWidget {
-  const ResultCard({super.key, required this.student});
-
-  final Student student;
-
-  @override
-  Widget build(BuildContext context) {
-    // TODO(Step 4): Card > Padding(16) > Row:
-    //   CircleAvatar(child: Text(student.grade)),
-    //   SizedBox(width: 16),
-    //   Expanded > Column(crossAxisAlignment: start):
-    //     Text(student.displayName), Text('Score: ${student.score.toStringAsFixed(1)}')
-    // Try it once WITHOUT Expanded on the long name: you will see the
-    // yellow-black overflow stripes. Then put Expanded back.
-    
-    return Card(
-child: Padding(
-padding: const EdgeInsets.all(16),
-child: Row(
-children: [
-CircleAvatar(child: Text(student.grade)),
-const SizedBox(width: 16),
-Expanded(
-child: Column(
-crossAxisAlignment: CrossAxisAlignment.start,
-children: [
-Text(student.displayName),
-Text('Score: ${student.score.toStringAsFixed(1)}'),
-],
-),
-),
-],
-),
-),
-);
+        ),
+      ),
+    );
   }
 }

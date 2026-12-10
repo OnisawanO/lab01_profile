@@ -1,5 +1,5 @@
-name: lab02_grade
-description: "Lab L2 - Dart, widgets and layout: a grade function and result cards that fit portrait and landscape."
+name: lab03_register
+description: "Lab L3 - Events, setState and form validation: a registration form built from Given/When/Then acceptance criteria."
 publish_to: 'none'
 version: 1.0.0+1
 

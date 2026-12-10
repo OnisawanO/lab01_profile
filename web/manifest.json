@@ -1,6 +1,6 @@
 {
-    "name": "lab02_grade",
-    "short_name": "lab02_grade",
+    "name": "lab03_register",
+    "short_name": "lab03_register",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -1,67 +1,69 @@
-# Lab L2 · answers.md (TH)
+# Lab L3 · answers.md (TH)
 
 ชื่อ-สกุล: 
 รหัสนักศึกษา: 
 ลิงก์ repo: 
 
-## Q1 · ลำดับเงื่อนไข
-ทำไม if ใน `gradeFor()` ต้องเรียงจาก A ลงมา? ถ้าย้าย `if (score >= 50) return 'D';` ขึ้นเป็นบรรทัดแรก `gradeFor(85)` จะได้อะไร? และทำไมคะแนน 101 ต้อง throw แทนการคืน F?
+## Q1 · Requirement → โค้ด
+เลือก AC หนึ่งข้อจาก AC3–AC5 ชี้บรรทัดใน `validators.dart` ที่ทำให้ผ่าน และบอกว่า test ใด (ชื่อ test หรือแถวในตาราง) ตรวจ AC นั้น ถ้า requirement เปลี่ยนเป็น “รหัส 8 หลักพอดี” ต้องแก้ตรงไหน?
 
 
-## Q2 · null safety
-ทำไม `nickname` เป็น `String?` แต่ `name` เป็น `String`? `nickname ?? name` ให้ค่าอะไรกับนักศึกษาแต่ละคนในแอปของคุณ?
+## Q2 · Event flow
+ไล่ตั้งแต่กด Register จนเห็น SnackBar มีอะไรทำงานตามลำดับ? ทำไม `_count++` ต้องอยู่ใน `setState` แต่การแสดง SnackBar ไม่ต้อง?
 
 
-## Q3 · Layout
-ตอนลบ `Expanded` รอบชื่อ คุณเห็นอะไร (คัดลอกข้อความ error) และเพราะอะไร? `LayoutBuilder` ใช้ค่าอะไรเลือก Row หรือ Column และทำไมดีกว่ากำหนดความกว้างตายตัว?
+## Q3 · ลำดับการตรวจและค่าขอบ
+ทำไม `validateStudentId` ตรวจ ว่าง → ตัวเลข → ความยาว ตามลำดับนี้? เลือกค่าขอบ 2 ค่าของ Year และ 2 ค่าของ Student ID ที่คุณทดสอบ แล้วบอกว่าทำไมเลือกค่านั้น
 
 
 ## ตารางทดสอบ
 
 | ประเภท | input หรือการกระทำ | ผลที่คาดหวัง | ผลจริง |
 |---|---|---|---|
-| Normal | score ของ Nok = 85 (ค่าเดิม) | วงกลมแสดง A |  |
-| Boundary | แก้เป็น 80 แล้วกด r | A |  |
-| Boundary | แก้เป็น 79.9 แล้วกด r | B+ |  |
-| Boundary | แก้เป็น 49.9 แล้วกด r | F |  |
-| Failure | แก้เป็น 101 แล้วกด r | จอแดง RangeError (แล้วแก้กลับเป็น 85) |  |
-| Layout | หมุนจอเป็นแนวนอน | การ์ด 3 ใบในแถวเดียว ชื่อยาวขึ้นบรรทัดใหม่ ไม่มีแถบเหลืองดำ |  |
-| Automated | `flutter test` | “All tests passed!” |  |
+| AC1 | ทุกช่องว่าง กด Register | “Required” 4 ช่อง ไม่มี SnackBar |  |
+| AC2 | Name “  Nok  ” ช่องอื่นถูก | SnackBar “Registered: Nok (6612345)” |  |
+| AC3 | Student ID “66a2345” | “Digits only” |  |
+| AC3 | Student ID “661234” (6 หลัก) | “Must be 7–10 digits” |  |
+| AC4 | Email “nok@mail” | “Invalid email” |  |
+| AC5 | Year 0 แล้ว 9 | “Must be 1–8” ทั้งสองค่า |  |
+| AC5 | Year 1 แล้ว 8 | ผ่าน ไม่มี error |  |
+| AC6 | กรอกถูกทุกช่อง กด Register | SnackBar ช่องว่างหมด “Registered: 1” |  |
 
 ## การใช้ AI
 (ใช้ AI ไหม ตัวไหน ใช้ทำอะไร · ไม่ใช้ เขียนว่า “ไม่ใช้”)
 
 ---
 
-# Lab L2 · answers.md (EN)
+# Lab L3 · answers.md (EN)
 
 Name: 
 Student ID: 
 Repo link: 
 
-## Q1 · Order of checks
-Why must the ifs in `gradeFor()` go from A down? If `if (score >= 50) return 'D';` were the first check, what would `gradeFor(85)` return? And why does 101 throw instead of returning F?
+## Q1 · Requirement → code
+Pick one of AC3–AC5. Point at the line in `validators.dart` that satisfies it, and say which test (test name or table row) checks it. If the requirement became “exactly 8 digits”, what would you change?
 
 
-## Q2 · null safety
-Why is `nickname` a `String?` but `name` a `String`? What does `nickname ?? name` give for each student in your app?
+## Q2 · Event flow
+Trace what runs, in order, from tapping Register to seeing the SnackBar. Why must `_count++` be inside `setState`, while showing the SnackBar does not need it?
 
 
-## Q3 · Layout
-When you removed the `Expanded` around the name, what did you see (copy the error text), and why? What value does `LayoutBuilder` use to pick Row or Column, and why is that better than a fixed width?
+## Q3 · Order of checks and boundaries
+Why does `validateStudentId` check empty → digits → length in this order? Name 2 boundary values for Year and 2 for Student ID that you tested, and say why you chose them.
 
 
 ## Test table
 
 | Type | Input or action | Expected | Actual |
 |---|---|---|---|
-| Normal | Nok’s score = 85 (as given) | the circle shows A |  |
-| Boundary | change it to 80, press r | A |  |
-| Boundary | change it to 79.9, press r | B+ |  |
-| Boundary | change it to 49.9, press r | F |  |
-| Failure | change it to 101, press r | red screen, RangeError (then set it back to 85) |  |
-| Layout | rotate to landscape | 3 cards in one row, the long name wraps, no stripes |  |
-| Automated | `flutter test` | “All tests passed!” |  |
+| AC1 | all fields empty, tap Register | “Required” ×4, no SnackBar |  |
+| AC2 | Name “  Nok  ”, the rest valid | SnackBar “Registered: Nok (6612345)” |  |
+| AC3 | Student ID “66a2345” | “Digits only” |  |
+| AC3 | Student ID “661234” (6 digits) | “Must be 7–10 digits” |  |
+| AC4 | Email “nok@mail” | “Invalid email” |  |
+| AC5 | Year 0, then 9 | “Must be 1–8” for both |  |
+| AC5 | Year 1, then 8 | accepted, no error |  |
+| AC6 | all fields valid, tap Register | SnackBar, fields empty, “Registered: 1” |  |
 
 ## AI use
 (Did you use AI? Which tool, and for what? If not, write “none”.)
