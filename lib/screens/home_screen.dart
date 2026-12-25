@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../config.dart';
 import '../models/book.dart';
 import 'add_screen.dart';
+import 'detail_screen.dart';
 
 /// Home: shows the reading log.
 /// TODO(P1) AppBar title contains studentId · empty-state text when the list is empty
@@ -30,6 +31,15 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _books.add(book));
   }
 
+  Future<void> _openDetail(Book book) async {
+    final finished = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => DetailScreen(book: book)),
+    );
+    if (!mounted || finished != true) return;
+    setState(() => book.finished = true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final finishedCount = _books.where((book) => book.finished).length;
@@ -52,7 +62,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemCount: _books.length,
                     itemBuilder: (context, index) {
                       final book = _books[index];
-                      return Padding(
+                      return InkWell(
+                        onTap: () => _openDetail(book),
+                        child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         child: Row(
                           children: [
@@ -68,6 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             Icon(book.finished ? Icons.check_circle : Icons.menu_book),
                           ],
+                        ),
                         ),
                       );
                     },
